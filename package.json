@@ -1,0 +1,57 @@
+{
+  "name": "podkop-desktop",
+  "version": "0.6.1",
+  "private": true,
+  "description": "Русскоязычное Windows-приложение для управления OpenWrt и Podkop",
+  "main": "main.cjs",
+  "author": "Podkop Desktop",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "build": {
+    "appId": "local.podkop.desktop",
+    "productName": "Podkop Desktop",
+    "artifactName": "PodkopDesktop-Setup-${version}-${arch}.${ext}",
+    "directories": {
+      "output": "../../work/podkop-build"
+    },
+    "electronDist": "node_modules/electron/dist",
+    "files": [
+      "main.cjs",
+      "openwrt.cjs",
+      "router-status.cjs",
+      "router-ui.js",
+      "router.css",
+      "podkop.cjs",
+      "section-schema.js",
+      "section-pickers.js",
+      "section-tools.js",
+      "settings.js",
+      "preload.cjs",
+      "index.html",
+      "styles.css",
+      "sections.css",
+      "app.js"
+    ],
+    "win": {
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "shortcutName": "Podkop Desktop",
+      "runAfterFinish": true,
+      "installerLanguages": [
+        "ru",
+        "en_US"
+      ]
+    }
+  },
+  "devDependencies": {
+    "electron": "^39.2.7",
+    "electron-builder": "26.18.0"
+  }
+}

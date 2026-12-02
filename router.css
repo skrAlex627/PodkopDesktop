@@ -1,0 +1,85 @@
+.router-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 14px;
+}
+
+.router-overview-grid > .router-card { min-width: 0; margin-bottom: 0; }
+.router-wide { grid-column: 1 / -1; }
+.router-rows { margin: 0; overflow-wrap: anywhere; }
+.router-rows > .section-option { grid-template-columns: minmax(90px, 1fr) minmax(0, 2fr); }
+.router-rows .section-option:last-child { padding-bottom: 0; }
+.router-card > h3 { font-size: 14px; margin: 12px 0 6px; }
+.router-ports { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+
+.router-meter { display: grid; gap: 5px; }
+.router-meter progress {
+  width: 100%;
+  height: 7px;
+  appearance: none;
+  border: 0;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #273234;
+}
+.router-meter progress::-webkit-progress-bar { background: #273234; }
+.router-meter progress::-webkit-progress-value { background: #a9cc43; }
+
+.router-table-scroll { overflow-x: auto; }
+.router-table { width: 100%; border-collapse: collapse; text-align: left; }
+.router-table th, .router-table td { border-bottom: 1px solid var(--line); padding: 9px 10px; }
+.router-table th { color: var(--muted); font-weight: 600; }
+.router-table td { overflow-wrap: anywhere; }
+.radio-card { gap: 12px; }
+.wifi-network {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #101618;
+  overflow-wrap: anywhere;
+}
+.wifi-network small { display: block; margin-top: 3px; }
+
+.wifi-signal {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+.wifi-signal-icon {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 19px;
+  overflow: hidden;
+  color: #647370;
+}
+.wifi-signal-icon > span {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  border-radius: 50%;
+}
+.wifi-signal-icon .lit { color: var(--lime); }
+.wifi-signal-outer { top: 2px; width: 28px; height: 28px; }
+.wifi-signal-middle { top: 6px; width: 20px; height: 20px; }
+.wifi-signal-inner { top: 10px; width: 12px; height: 12px; }
+.wifi-signal-icon .wifi-signal-dot {
+  top: 14px;
+  width: 4px;
+  height: 4px;
+  border: 0;
+  background: currentColor;
+}
+
+@media (max-width: 1100px) {
+  .router-overview-grid { grid-template-columns: minmax(0, 1fr); }
+}

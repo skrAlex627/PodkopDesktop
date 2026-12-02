@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Podkop Desktop</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="sections.css">
+  <link rel="stylesheet" href="router.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">↯</span><span>Podkop <b>Desktop</b></span></div>
+      <div class="router-chip"><i class="status-dot"></i><div><small>Ваш роутер</small><strong id="routerName">Нет подключения</strong></div><button class="icon-btn" id="connectionButton" title="Подключение">⚙</button></div>
+      <p class="nav-label">УПРАВЛЕНИЕ</p>
+      <nav class="nav">
+        <button class="nav-item active" data-page="overview"><span>▦</span> Главная</button>
+        <button class="nav-item" data-page="podkop"><span>◉</span> Podkop</button>
+      </nav>
+      <p class="nav-label">РОУТЕР</p>
+      <nav class="nav">
+        <button class="nav-item" data-page="wifi"><span>⌁</span> Wi‑Fi</button>
+        <button class="nav-item" data-page="devices"><span>◌</span> Устройства</button>
+        <button class="nav-item" data-page="system"><span>◫</span> Система</button>
+      </nav>
+      <div class="sidebar-footer"><span class="pulse"></span> Управление по локальной сети<br><small>OpenWrt · Podkop</small></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><div class="crumb" id="crumb">Рабочее пространство <b>/</b> Главная</div><div class="top-actions"><span id="clock"></span><button class="quiet-btn" id="accountButton">Войти</button></div></header>
+
+      <section class="page active" id="overview">
+        <div class="hero">
+          <div><p class="eyebrow">УПРАВЛЕНИЕ OPENWRT</p><h1>Обзор роутера</h1><p id="overviewStatus">Подключитесь к OpenWrt, чтобы увидеть настройки Podkop.</p></div>
+          <div class="hero-actions">
+            <button type="button" class="outline" id="reloadOverview" data-router-action hidden>Обновить статус</button>
+            <button class="primary" data-page-target="podkop">Открыть Podkop →</button>
+          </div>
+        </div>
+        <p id="routerOverviewMessage" role="status"></p>
+        <div class="router-overview-grid" id="routerOverviewData"></div>
+      </section>
+
+      <section class="page" id="podkop">
+        <div class="page-heading">
+          <div><p class="eyebrow">PODKOP</p><h1>Секции маршрутизации</h1><p id="sectionsStatus">Подключитесь, чтобы загрузить секции с роутера.</p></div>
+          <div class="connection-actions" id="sectionActions" hidden>
+            <button class="outline" type="button" id="refreshSections">Обновить</button>
+            <button class="primary" type="button" id="addSection">Добавить секцию</button>
+          </div>
+        </div>
+        <div class="form-card" id="connectCard">
+          <h2>Подключение к роутеру</h2>
+          <p>Войдите с логином и паролем OpenWrt.</p>
+          <button class="primary" type="button" data-open-podkop>Подключиться</button>
+        </div>
+        <nav class="tabs" id="podkopTabs" aria-label="Разделы Podkop" hidden>
+          <button class="tab active" type="button" data-panel="sectionLayout" aria-pressed="true">Секции</button>
+          <button class="tab" type="button" data-panel="settingsPanel" aria-pressed="false">Настройки</button>
+          <button class="tab" type="button" data-panel="diagnosticPanel" aria-pressed="false">Диагностика</button>
+          <button class="tab" type="button" data-panel="latencyPanel" aria-pressed="false">Дашборд</button>
+        </nav>
+        <div id="sectionLayout" class="section-layout podkop-panel" hidden>
+          <nav class="section-selector" id="sectionSelector" aria-label="Секции Podkop"></nav>
+          <article class="form-card section-details" id="sectionDetails"></article>
+        </div>
+        <section id="settingsPanel" class="podkop-panel" hidden>
+          <div class="section-detail-heading">
+            <h2>Настройки Podkop</h2>
+            <button type="button" class="outline" id="reloadSettings" data-router-action>Загрузить с роутера</button>
+          </div>
+          <p id="settingsStatus" role="status"></p>
+          <form id="podkopSettingsForm" hidden>
+            <div class="settings-grid" id="podkopSettingsFields"></div>
+            <div class="connection-actions settings-actions">
+              <button type="submit" class="primary" data-router-action>Сохранить и применить</button>
+              <button type="button" class="outline" id="resetSettings" data-router-action>Сбросить изменения</button>
+            </div>
+          </form>
+        </section>
+        <section id="diagnosticPanel" class="podkop-panel" hidden>
+          <div class="form-card">
+            <h2>Диагностика маршрутизации</h2>
+            <p>Проверки DNS, sing-box, nftables, FakeIP и исходящих маршрутов запускаются на роутере.</p>
+            <button class="primary" type="button" id="runDiagnostics">Запустить диагностику</button>
+            <p id="diagnosticStatus" role="status"></p>
+            <div class="tools-grid" id="diagnosticResults"></div>
+          </div>
+        </section>
+        <section id="latencyPanel" class="podkop-panel" hidden>
+          <div class="form-card">
+            <h2>Задержка узлов</h2>
+            <p>sing-box измеряет время HTTP-запроса через каждый прокси или VPN.</p>
+            <button class="outline" type="button" id="loadLatency">Обновить узлы</button>
+            <p id="latencyStatus" role="status"></p>
+            <div id="latencyResults"></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="page" id="wifi">
+        <div class="page-heading"><div><p class="eyebrow">OPENWRT</p><h1>Wi‑Fi</h1><p>Беспроводные сети и подключённые клиенты</p></div>
+          <button type="button" class="outline" id="reloadWifi" data-router-action hidden>Обновить Wi‑Fi</button>
+        </div>
+        <p id="routerWifiMessage" role="status"></p>
+        <div id="routerWifiData"></div>
+      </section>
+      <section class="page" id="devices">
+        <div class="page-heading"><div><p class="eyebrow">OPENWRT</p><h1>Устройства</h1><p>Аренды DHCP и клиенты Wi‑Fi</p></div>
+          <button type="button" class="outline" id="reloadDevices" data-router-action hidden>Обновить устройства</button>
+        </div>
+        <p id="routerDevicesMessage" role="status"></p>
+        <div id="routerDevicesData"></div>
+      </section>
+      <section class="page" id="system">
+        <div class="page-heading"><div><p class="eyebrow">OPENWRT</p><h1>Система</h1><p>Прошивка, память и хранилище роутера</p></div>
+          <button type="button" class="outline" id="reloadSystem" data-router-action hidden>Обновить статус</button>
+        </div>
+        <p id="routerSystemMessage" role="status"></p>
+        <div class="router-overview-grid" id="routerSystemData"></div>
+      </section>
+    </main>
+  </div>
+  <dialog id="connectionDialog">
+    <form method="dialog" class="connection-form" id="connectionForm">
+      <button class="dialog-close" type="button" id="closeConnection" aria-label="Закрыть">×</button>
+      <h2>Вход в OpenWrt</h2>
+      <label>IP или адрес роутера<input id="routerAddress" value="https://192.168.1.1" required></label>
+      <label>Логин<input id="routerLogin" value="root" autocomplete="username" required></label>
+      <label>Пароль<input id="routerPassword" type="password" autocomplete="current-password"></label>
+      <label class="check-label"><input id="rememberPassword" type="checkbox"><span>Запомнить пароль на этом компьютере</span></label>
+      <p class="notice" id="httpNotice" hidden>HTTP передаёт данные входа без шифрования. Используйте его только в доверенной локальной сети.</p>
+      <p id="connectionError" class="error-message" role="alert" hidden></p>
+      <div class="connection-actions">
+        <button class="primary" type="submit" id="connectButton">Войти</button>
+        <button class="outline" type="button" id="forgetPassword" hidden>Забыть пароль</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="wifiEditor" closedby="any">
+    <form method="dialog" class="connection-form" id="wifiForm">
+      <button class="dialog-close" type="button" id="closeWifiEditor" aria-label="Закрыть" data-router-action>×</button>
+      <h2>Настройки сети Wi‑Fi</h2>
+      <label>Имя сети (SSID)<input id="wifiSsid" required spellcheck="false"></label>
+      <label id="wifiKeyField">Новый пароль<input id="wifiKey" type="password" autocomplete="new-password" placeholder="Оставьте пустым, чтобы сохранить текущий"></label>
+      <p class="notice">После применения Wi‑Fi может отключиться. Если вы подключены по Wi‑Fi, подключитесь к сети с новыми данными в течение 90 секунд. Если роутер не получит подтверждение, OpenWrt вернёт прежние настройки.</p>
+      <p id="wifiEditStatus" role="status"></p>
+      <button class="primary" type="submit" id="wifiApply" data-router-action>Сохранить и применить</button>
+    </form>
+  </dialog>
+  <dialog id="sectionEditor" class="section-editor" closedby="any">
+    <form method="dialog" class="connection-form" id="sectionForm">
+      <button class="dialog-close" type="button" id="closeSection" aria-label="Закрыть">×</button>
+      <h2 id="editorTitle">Настройки секции</h2>
+      <label>Имя секции<input id="sectionName" maxlength="64" pattern="[A-Za-z0-9_]+" required></label>
+      <div id="sectionFields"></div>
+      <p class="error-message" id="sectionError" role="alert" hidden></p>
+      <div class="connection-actions editor-actions">
+        <button class="primary" type="submit" id="applySection">Сохранить и применить</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="section-schema.js"></script>
+  <script src="section-pickers.js"></script>
+  <script src="app.js"></script>
+  <script src="section-tools.js"></script>
+  <script src="settings.js"></script>
+  <script src="router-ui.js"></script>
+</body>
+</html>
